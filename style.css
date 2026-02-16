@@ -1,0 +1,41 @@
+.navbar{
+border:1px solid grey;
+background-color:#2f3b4d;
+color:white;
+position:sticky;
+top:0;
+z-index:1;
+}
+.background{
+    background-image: url("/images/images.jfif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.content{
+    position:absolute;
+    top:40%;
+    right:27%;
+
+}
+.add_emp{
+   margin-left:40%;
+}
+
+.formLabel{
+font-size:20px;
+}
+.formLabell{
+font-size:20px;
+margin-left:200px;
+}
+.formInput{
+ width:500px;
+
+}
+.formInputDob{
+    margin-left:100px;
+    width:500px;
+    padding:5px;
+}

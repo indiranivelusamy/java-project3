@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>Title</title>
+</head>
+<body>
+<nav class="navbar  ps-2 d-flex justify-content-between" >
+    <a class="navbar-logo text-decoration-none text-light" th:href="@{/}">Employee Management System</a>
+    <ul class="nav d-flex">
+        <li class="nav-item"><a th:href="@{/}" class="nav-link text-decoration-none text-light"><i class="bi bi-house-fill fs-5 pe-1 "></i>Home</a></li>
+        <li class="nav-item"><a th:href="@{/add_emp}" class="nav-link text-decoration-none text-light"><i class="bi bi-person-fill-add fs-5 pe-1"></i>Add Employee</a></li>
+        <li class="nav-item"><a th:href="@{/add_dept}" class="nav-link text-decoration-none text-light"><i class="bi bi-database-fill-add fs-5 pe-1"></i>Add Department</a></li>
+        <li class="nav-item"><a th:href="@{/dept_details}" class="nav-link text-decoration-none text-light"><i class="bi bi-database-fill fs-5 pe-1"></i>Department Details</a></li>
+        <li class="nav-item"><a th:href="@{/emp_details}" class="nav-link text-decoration-none text-light"><i class="bi bi-person-fill fs-5 pe-1"></i>Employee Details</a></li>
+
+    </ul>
+</nav>
+<h3 class="text-center mt-5">Add department Details</h3>
+<div class="container mt-3">
+<form th:action="@{/add_dept}" th:object="${department}" method="post">
+    <label class="formLabell mt-3">Department Name :</label>
+    <input type="text" th:field="*{dept_name}" required class="p-1 formInput">
+    <button class="btn btn-primary  px-5" type="submit">Submit</button>
+
+</form>
+</div>
+<h3 class="mt-5 text-center">Department Details</h3>
+<table class="table table-bordered mt-5 text-center">
+    <thead>
+    <tr>
+        <th>Department Id</th>
+        <th>Department Name</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="dept:${departments}">
+        <td th:text="${dept.dept_id}"></td>
+        <td th:text="${dept.dept_name}"></td>
+        <td>
+            <a th:href="@{'/edit_dept/' + ${dept.dept_id}}"  class="text-decoration-none text-dark me-1">Edit</a>/
+            <a th:href="@{'/delete_dept/' + ${dept.dept_id}}"  class="text-decoration-none text-dark ms-1">Delete</a></td>
+    </tr>
+    </tbody>
+
+</table>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
